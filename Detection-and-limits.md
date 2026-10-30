@@ -8,7 +8,7 @@ UTF-8 detection rejects malformed sequences, overlong encodings, surrogate code 
 
 ## Containers and ambiguity
 
-A ZIP filename alone cannot establish Office or EPUB content. The current detector returns generic ZIP with an ambiguity flag. It does not decompress entries or inspect nested archives. Unknown RIFF forms and unknown ISO BMFF brands also preserve ambiguity rather than inventing a subtype.
+A ZIP filename alone cannot establish Office or EPUB content. EPUB identification requires a complete supported ZIP directory and an intact first stored `mimetype` entry. Other ZIPs keep a generic type and ambiguity flag. See [ZIP and EPUB](ZIP-and-EPUB) for the checks and restrictions. The detector does not decompress entries or inspect nested archives. Unknown RIFF forms and unknown ISO BMFF brands also preserve ambiguity rather than inventing a subtype.
 
 Only one result is returned. Polyglots and conflicting embedded formats are not exhaustively enumerated. For BMFF, AVIF brands take precedence over MP4 brands, and M4A takes precedence over generic MP4. Media tracks remain unchecked.
 

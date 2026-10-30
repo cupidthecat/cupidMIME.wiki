@@ -9,6 +9,7 @@ Detailed, versioned documentation lives in the repository:
 - [API contract](https://github.com/cupidthecat/cupidMIME/blob/main/docs/api.md)
 - [Detection policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/detection.md)
 - [Format coverage](https://github.com/cupidthecat/cupidMIME/blob/main/docs/formats.md)
+- [ZIP and EPUB policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/zip.md), with a [wiki overview](ZIP-and-EPUB)
 - [Standards and sources](https://github.com/cupidthecat/cupidMIME/blob/main/docs/standards.md)
 - [Build, tests and contribution guidance](https://github.com/cupidthecat/cupidMIME/blob/main/docs/development.md)
 
