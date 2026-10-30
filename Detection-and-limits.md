@@ -18,6 +18,8 @@ Native FLAC checks STREAMINFO fields and metadata extents. Ogg checks available 
 
 MP3 requires three complete compatible Layer III frames at computed boundaries, optionally after checked leading ID3v2 extents. ID3 metadata or isolated sync bytes alone do not establish audio. Encoded samples and later frames remain unchecked; see the [MP3 policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/mpeg.md).
 
+WebM and Matroska use checked EBML document and track metadata. Declared video presence can establish a type in a prefix; audio-only classification requires a complete supported resource view. Unknown layouts/codecs and contradictory metadata prevent that audio-only claim. Media blocks and full schema validation remain unchecked; see [WebM and Matroska](WebM-and-Matroska).
+
 ## Standards
 
 [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045) and [RFC 2046](https://www.rfc-editor.org/rfc/rfc2046) define the MIME model and core media types. [RFC 6838](https://www.rfc-editor.org/rfc/rfc6838) covers naming and registration, and the [IANA registry](https://www.iana.org/assignments/media-types/) provides registered names and specification references.
