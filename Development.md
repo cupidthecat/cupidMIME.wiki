@@ -16,7 +16,7 @@ Clean between ordinary compiler or flag changes because make does not track comm
 
 ZIP byte fixtures come from Python's independent ZIP writer and are checked into the repository. Python is optional for regenerating them; C tests run without it. They cover stored and compressed mimetype entries, streaming data descriptors and duplicate names, and are deliberately small synthetic containers rather than complete publications.
 
-Audio tests construct FLAC and Ogg headers and damage their fields, CRCs and boundaries. An optional `make integration-audio` test uses FFmpeg with FLAC, libopus and libvorbis encoders to generate independent streams under misleading filenames. FFmpeg is not required for normal builds, the C tests or runtime use.
+Audio tests construct FLAC, Ogg and MPEG Layer III headers and damage their fields, CRCs and boundaries. MPEG tests include variable bitrate, padding, version/rate combinations, ID3 tag bounds and footers, repeated tags and metadata-only inputs. An optional `make integration-audio` test uses FFmpeg with FLAC, libopus, libvorbis and libmp3lame encoders to generate independent streams under misleading filenames. MP3 cases cover three sample rates and no tag, ID3v2.3 or ID3v2.4. FFmpeg is not required for normal builds, the C tests or runtime use.
 
 The repository's `.clang-format` uses the requested LLVM-based settings: four spaces, no tabs, attached braces, a 100-column limit, right-aligned pointer stars, and expanded functions, conditionals and loops. Use `make format` to apply the style and `make format-check` to verify it. Both cover all C sources and headers, including tests. CI pins clang-format 18; format regenerated fixture headers before committing them.
 

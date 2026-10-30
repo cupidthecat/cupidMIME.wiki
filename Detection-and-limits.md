@@ -16,6 +16,8 @@ RIFF detection walks outer chunk lengths and their padding extents within the de
 
 Native FLAC checks STREAMINFO fields and metadata extents. Ogg checks available page boundaries and CRCs; audio specialization requires a complete supported single logical stream. Unknown codecs, prefixes, chained streams and multiplexed layouts stay generic. See [audio detection](Audio-detection) for the supported identification headers and remaining limits.
 
+MP3 requires three complete compatible Layer III frames at computed boundaries, optionally after checked leading ID3v2 extents. ID3 metadata or isolated sync bytes alone do not establish audio. Encoded samples and later frames remain unchecked; see the [MP3 policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/mpeg.md).
+
 ## Standards
 
 [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045) and [RFC 2046](https://www.rfc-editor.org/rfc/rfc2046) define the MIME model and core media types. [RFC 6838](https://www.rfc-editor.org/rfc/rfc6838) covers naming and registration, and the [IANA registry](https://www.iana.org/assignments/media-types/) provides registered names and specification references.

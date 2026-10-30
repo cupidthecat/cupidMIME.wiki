@@ -10,7 +10,7 @@ Detailed, versioned documentation lives in the repository:
 - [Detection policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/detection.md)
 - [Format coverage](https://github.com/cupidthecat/cupidMIME/blob/main/docs/formats.md)
 - [ZIP and EPUB policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/zip.md), with a [wiki overview](ZIP-and-EPUB)
-- [FLAC and Ogg policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/audio.md), with an [audio overview](Audio-detection)
+- [FLAC/Ogg policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/audio.md) and [MP3/ID3 policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/mpeg.md), with an [audio overview](Audio-detection)
 - [Standards and sources](https://github.com/cupidthecat/cupidMIME/blob/main/docs/standards.md)
 - [Build, tests and contribution guidance](https://github.com/cupidthecat/cupidMIME/blob/main/docs/development.md)
 
