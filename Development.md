@@ -20,6 +20,8 @@ Audio tests construct FLAC, Ogg and MPEG Layer III headers and damage their fiel
 
 EBML tests exercise all size-integer widths, known/unknown Segment extents, profile defaults, duplicate/conflicting track metadata and exact-allocation prefixes. `make integration-ebml` optionally uses FFmpeg with libopus, libvpx, FLAC and FFV1 to generate audio/video WebM and Matroska files. The core test suite has no muxer dependency.
 
+Font tests cover directories, offsets, overlaps, readable metrics, WOFF block extents and shared collection tables. `make integration-fonts` optionally uses Python's standard library, Fontconfig's `fc-scan` and an installed source font. It creates temporary wrappers under misleading names, checks the independent reader's results and removes those files. Use `FONT_SOURCE=/path/to/font.otf` to select another complete source within the scan limit. The runtime and core C tests have no font-renderer or decompression dependency.
+
 The repository's `.clang-format` uses the requested LLVM-based settings: four spaces, no tabs, attached braces, a 100-column limit, right-aligned pointer stars, and expanded functions, conditionals and loops. Use `make format` to apply the style and `make format-check` to verify it. Both cover all C sources and headers, including tests. CI pins clang-format 18; format regenerated fixture headers before committing them.
 
 When adding a format, cite its specification, state exactly which fields the rule checks, and test near-matches as well as positives. A container subtype needs evidence that survives misleading names and truncated metadata. Keep remaining gaps in issues and the coverage documentation.

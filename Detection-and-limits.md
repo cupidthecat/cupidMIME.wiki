@@ -20,6 +20,8 @@ MP3 requires three complete compatible Layer III frames at computed boundaries, 
 
 WebM and Matroska use checked EBML document and track metadata. Declared video presence can establish a type in a prefix; audio-only classification requires a complete supported resource view. Unknown layouts/codecs and contradictory metadata prevent that audio-only claim. Media blocks and full schema validation remain unchecked; see [WebM and Matroska](WebM-and-Matroska).
 
+Font detection checks supported SFNT, collection and WOFF directories and readable headers. Shared collection tables require identical sharing metadata. Compressed WOFF data, glyph programs and full conformance remain unchecked. Counts are capped and missing declared payload bytes retain condition flags; see [font detection](Font-detection).
+
 ## Standards
 
 [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045) and [RFC 2046](https://www.rfc-editor.org/rfc/rfc2046) define the MIME model and core media types. [RFC 6838](https://www.rfc-editor.org/rfc/rfc6838) covers naming and registration, and the [IANA registry](https://www.iana.org/assignments/media-types/) provides registered names and specification references.
