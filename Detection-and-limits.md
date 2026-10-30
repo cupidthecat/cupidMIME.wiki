@@ -12,6 +12,8 @@ A ZIP filename alone cannot establish Office or EPUB content. The current detect
 
 Only one result is returned. Polyglots and conflicting embedded formats are not exhaustively enumerated. For BMFF, AVIF brands take precedence over MP4 brands, and M4A takes precedence over generic MP4. Media tracks remain unchecked.
 
+RIFF detection walks outer chunk lengths and their padding extents within the declared container. Nested AVI lists and codec payloads remain unchecked. gzip detection checks optional extra fields, name and comment terminators, and optional header CRCs. Its compressed stream, trailer CRC and concatenated members remain unchecked.
+
 ## Standards
 
 [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045) and [RFC 2046](https://www.rfc-editor.org/rfc/rfc2046) define the MIME model and core media types. [RFC 6838](https://www.rfc-editor.org/rfc/rfc6838) covers naming and registration, and the [IANA registry](https://www.iana.org/assignments/media-types/) provides registered names and specification references.

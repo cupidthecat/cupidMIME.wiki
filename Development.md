@@ -8,9 +8,10 @@ make test CC=gcc
 make clean
 make test CC=clang
 make sanitize
+make fuzz-smoke
 ```
 
-Clean between compiler or flag changes because make does not track command-line settings. Tests include constructed headers, malformed field values, boundary lengths, Unicode and JSON cases, API errors and deterministic random buffers. CI repeats compiler and sanitizer checks.
+Clean between compiler or flag changes because make does not track command-line settings. Tests include constructed headers, malformed field values, boundary lengths, Unicode and JSON cases, API errors and deterministic random buffers. Every positive fixture also runs through both APIs at every shorter length in an exact-sized allocation. CI repeats compiler and sanitizer checks, plus a 10,000-run libFuzzer smoke test with synthetic seeds. Longer fuzzing and a representative licensed corpus remain open work.
 
 When adding a format, cite its specification, state exactly which fields the rule checks, and test near-matches as well as positives. A container subtype needs evidence that survives misleading names and truncated metadata. Keep remaining gaps in issues and the coverage documentation.
 
