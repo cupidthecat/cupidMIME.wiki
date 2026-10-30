@@ -1,0 +1,21 @@
+# Detection and limits
+
+CupidMIME tests binary families before text. When a recognized family fails a checked constraint, the detector reports that condition instead of quietly treating the bytes as plain text. Rule order is fixed and deterministic.
+
+Format checks go beyond a magic prefix where the implementation has enough evidence: PNG IHDR fields, SQLite page-size encoding, ZIP local extents, tar checksums, and ISO BMFF brands are examples. Some other rules remain signature checks. The [coverage table](https://github.com/cupidthecat/cupidMIME/blob/main/docs/formats.md) states the difference for each family.
+
+UTF-8 detection rejects malformed sequences, overlong encodings, surrogate code points and values above U+10FFFF. A complete JSON object or array is parsed with a recursion bound. JSON scalar values remain text because a lone word or number gives little evidence of a file format. HTML and XML use selected leading tokens, not full document parsers.
+
+## Containers and ambiguity
+
+A ZIP filename alone cannot establish Office or EPUB content. The current detector returns generic ZIP with an ambiguity flag. It does not decompress entries or inspect nested archives. Unknown RIFF forms and unknown ISO BMFF brands also preserve ambiguity rather than inventing a subtype.
+
+Only one result is returned. Polyglots and conflicting embedded formats are not exhaustively enumerated. For BMFF, AVIF brands take precedence over MP4 brands, and M4A takes precedence over generic MP4. Media tracks remain unchecked.
+
+## Standards
+
+[RFC 2045](https://www.rfc-editor.org/rfc/rfc2045) and [RFC 2046](https://www.rfc-editor.org/rfc/rfc2046) define the MIME model and core media types. [RFC 6838](https://www.rfc-editor.org/rfc/rfc6838) covers naming and registration, and the [IANA registry](https://www.iana.org/assignments/media-types/) provides registered names and specification references.
+
+The [WHATWG MIME Sniffing standard](https://mimesniff.spec.whatwg.org/) supplies useful signature and token-boundary rules, but it also addresses browser and HTTP context that this library does not have. CupidMIME does not claim browser algorithm conformance. [Shared MIME-info](https://specifications.freedesktop.org/shared-mime-info/latest/ar01s02.html) describes magic priority, aliases and subclasses; CupidMIME currently has fixed rules and does not load its database.
+
+Do not treat a MIME result as an upload safety verdict. Use the relevant decoder or validator before processing a file. The detector deliberately bounds its reads and parsing work, and leaves many payload checks to those tools.
