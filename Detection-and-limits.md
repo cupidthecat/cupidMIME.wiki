@@ -4,7 +4,12 @@ CupidMIME tests binary families before text. When a recognized family fails a ch
 
 Format checks go beyond a magic prefix where the implementation has enough evidence: PNG IHDR fields, SQLite page-size encoding, ZIP local extents, tar checksums, and ISO BMFF brands are examples. Some other rules remain signature checks. The [coverage table](https://github.com/cupidthecat/cupidMIME/blob/main/docs/formats.md) states the difference for each family.
 
-UTF-8 detection rejects malformed sequences, overlong encodings, surrogate code points and values above U+10FFFF. A complete JSON object or array is parsed with a recursion bound. JSON scalar values remain text because a lone word or number gives little evidence of a file format. HTML and XML use selected leading tokens, not full document parsers.
+UTF-8 detection rejects malformed sequences, overlong encodings, surrogate code points and values above U+10FFFF. A complete JSON object or array is parsed with a recursion bound. JSON scalar values remain text because a lone word or number gives little evidence of a file format. HTML uses selected leading tokens. XML subtypes use a complete root start tag: SVG, XHTML,
+and Atom check the relevant namespace; RSS checks an unprefixed version 2.0 root. Prolog comments,
+processing instructions, and DTD text do not establish the root type. Generic XML stays ambiguous
+so callers can refine it with another detector. These checks do not validate document contents;
+the [markup policy](https://github.com/cupidthecat/cupidMIME/blob/main/docs/detection.md)
+describes namespace, entity, and prolog limits.
 
 ## Containers and ambiguity
 

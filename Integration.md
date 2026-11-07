@@ -10,6 +10,11 @@ Evidence categories distinguish fallback, text, signature and structural checks.
 
 Flags may accompany a recognized type. A ZIP local header can establish the ZIP family while its declared entry extends past the supplied bytes. That result has a MIME type and `CM_TRUNCATED`. With `CM_PARTIAL`, this describes the inspection window rather than proving that the original resource is damaged.
 
+Generic XML has an ambiguity flag even when the declaration is readable. A caller using several
+detectors can prefer a more specific result. Supported SVG, XHTML, Atom, and RSS root tags
+establish a subtype with signature evidence. This is identification of the header, including
+complete root tags in known prefixes, rather than validation of the document.
+
 For command-line use:
 
 ```sh
