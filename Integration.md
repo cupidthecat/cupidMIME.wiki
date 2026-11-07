@@ -15,6 +15,12 @@ detectors can prefer a more specific result. Supported SVG, XHTML, Atom, and RSS
 establish a subtype with signature evidence. This is identification of the header, including
 complete root tags in known prefixes, rather than validation of the document.
 
+Dynamic ELF returns application/x-elf with CM_AMBIGUOUS. Preserve that flag when combining
+detectors so a system backend can distinguish a shared library from a position-independent
+executable. Relocatable objects, executables, and core dumps return application/x-object,
+application/x-executable, and application/x-coredump respectively. Those header classifications
+do not validate the program or its payload.
+
 For command-line use:
 
 ```sh

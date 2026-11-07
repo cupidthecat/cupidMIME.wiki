@@ -15,6 +15,12 @@ describes namespace, entity, and prolog limits.
 
 A ZIP filename alone cannot establish Office or EPUB content. EPUB identification requires a complete supported ZIP directory and an intact first stored `mimetype` entry. Other ZIPs keep a generic type and ambiguity flag. See [ZIP and EPUB](ZIP-and-EPUB) for the checks and restrictions. The detector does not decompress entries or inspect nested archives. Unknown RIFF forms and unknown ISO BMFF brands also preserve ambiguity rather than inventing a subtype.
 
+ELF reads the object-type field using the declared byte order. Relocatable objects,
+executables, and core dumps receive specific MIME types. Dynamic ELF stays generic and
+ambiguous because shared libraries and position-independent executables share that header
+type. Another detector may refine the result. Program and section tables, dynamic tags,
+symbols, relocations, and payloads remain unchecked.
+
 Only one result is returned. Polyglots and conflicting embedded formats are not exhaustively enumerated. For BMFF, AVIF brands take precedence over MP4 brands, and M4A takes precedence over generic MP4. Media tracks remain unchecked.
 
 RIFF detection walks outer chunk lengths and their padding extents within the declared container. Nested AVI lists and codec payloads remain unchecked. gzip detection checks optional extra fields, name and comment terminators, and optional header CRCs. Its compressed stream, trailer CRC and concatenated members remain unchecked.
